@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+warehouse.db
+logs/
+reports/
+.DS_Store

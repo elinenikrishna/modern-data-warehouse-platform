@@ -1,0 +1,1 @@
+SELECT 'transactions_without_accounts' check_name, COUNT(*) failed_count FROM stg_transactions t LEFT JOIN stg_accounts a ON t.account_id=a.account_id WHERE a.account_id IS NULL UNION ALL SELECT 'payments_without_transactions', COUNT(*) FROM stg_payments p LEFT JOIN stg_transactions t ON p.transaction_id=t.transaction_id WHERE t.transaction_id IS NULL;

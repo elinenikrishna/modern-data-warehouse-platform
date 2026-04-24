@@ -1,0 +1,1 @@
+SELECT dm.merchant_category, dm.merchant_name, COUNT(*) transaction_count, SUM(ft.transaction_amount) total_amount, AVG(ft.risk_score) avg_risk_score FROM fact_transaction ft JOIN dim_merchant dm ON ft.merchant_key=dm.merchant_key GROUP BY dm.merchant_category, dm.merchant_name ORDER BY total_amount DESC;

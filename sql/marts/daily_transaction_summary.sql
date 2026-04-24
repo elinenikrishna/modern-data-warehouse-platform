@@ -1,0 +1,1 @@
+SELECT dd.full_date, COUNT(*) transaction_count, SUM(ft.transaction_amount) total_transaction_amount, SUM(CASE WHEN ft.transaction_status='APPROVED' THEN 1 ELSE 0 END) approved_count FROM fact_transaction ft JOIN dim_date dd ON ft.date_key=dd.date_key GROUP BY dd.full_date ORDER BY dd.full_date;

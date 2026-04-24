@@ -1,0 +1,1 @@
+SELECT dc.customer_segment, COUNT(DISTINCT fca.customer_key) active_customers, SUM(fca.transaction_count) total_transactions, SUM(fca.total_transaction_amount) total_transaction_amount FROM fact_customer_activity fca JOIN dim_customer dc ON fca.customer_key=dc.customer_key GROUP BY dc.customer_segment;

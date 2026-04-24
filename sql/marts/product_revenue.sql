@@ -1,0 +1,1 @@
+SELECT dp.product_category, dp.product_name, COUNT(*) transaction_count, SUM(ft.transaction_amount) revenue FROM fact_transaction ft JOIN dim_product dp ON ft.product_key=dp.product_key WHERE ft.transaction_status='APPROVED' GROUP BY dp.product_category, dp.product_name ORDER BY revenue DESC;
